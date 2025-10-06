@@ -8,7 +8,7 @@ import com.sky.dto.EmployeePageQueryDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
 import com.sky.result.PageResult;
-import com.sky.result.Result;
+import com.sky.result.ResponseEntityWrapper;
 import com.sky.service.EmployeeService;
 import com.sky.utils.JwtUtil;
 import com.sky.vo.EmployeeLoginVO;
@@ -16,6 +16,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -43,7 +44,7 @@ public class EmployeeController {
      */
     @PostMapping("/login")
     @ApiOperation(value = "员工登录")
-    public Result<EmployeeLoginVO> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
+    public ResponseEntity<ResponseEntityWrapper<EmployeeLoginVO>> login(@RequestBody EmployeeLoginDTO employeeLoginDTO) {
         log.info("员工登录：{}", employeeLoginDTO);
 
         Employee employee = employeeService.login(employeeLoginDTO);
@@ -64,7 +65,7 @@ public class EmployeeController {
                 .token(token)
                 .build();
 
-        return Result.success(employeeLoginVO);
+        return ResponseEntityWrapper.success(employeeLoginVO);
     }
 
     /**
@@ -74,8 +75,8 @@ public class EmployeeController {
      */
     @PostMapping("/logout")
     @ApiOperation(value = "员工退出")
-    public Result<String> logout() {
-        return Result.success();
+    public ResponseEntity<ResponseEntityWrapper<String>> logout() {
+        return ResponseEntityWrapper.success();
     }
 
     /**
@@ -86,10 +87,10 @@ public class EmployeeController {
      */
     @PostMapping
     @ApiOperation(value = "新增员工")
-    public Result save(@RequestBody EmployeeDTO employeeDTO) {
+    public ResponseEntity<ResponseEntityWrapper<Object>> save(@RequestBody EmployeeDTO employeeDTO) {
         log.info("新增员工：{}", employeeDTO);
         employeeService.save(employeeDTO);
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
     /**
      * 分页查询
@@ -98,10 +99,10 @@ public class EmployeeController {
      */
     @GetMapping("/page")
     @ApiOperation(value = "分页查询员工")
-    public Result<PageResult> page(EmployeePageQueryDTO employeePageQueryDTO) {
+    public ResponseEntity<ResponseEntityWrapper<PageResult>> page(EmployeePageQueryDTO employeePageQueryDTO) {
         log.info("分页查询员工：{}", employeePageQueryDTO);
         PageResult pageResult = employeeService.pageQuery(employeePageQueryDTO);
-        return Result.success(pageResult);
+        return ResponseEntityWrapper.success(pageResult);
     }
     /**
      * 启用或禁用员工
@@ -111,10 +112,10 @@ public class EmployeeController {
      **/
     @PostMapping("/status/{status}")
     @ApiOperation(value = "启用或禁用员工账号")
-    public Result startOrStop(@PathVariable Integer status, Long id) {
+    public ResponseEntity<ResponseEntityWrapper<Object>> startOrStop(@PathVariable Integer status, Long id) {
         log.info("启用或禁用员工账号：status={},id={}", status, id);
         employeeService.startOrStop(status, id);
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
     /**
      * 根据id查询员工信息
@@ -124,10 +125,10 @@ public class EmployeeController {
      */
     @GetMapping("/{id}")
     @ApiOperation(value = "根据id查询员工")
-    public Result<Employee> getEmployeeById(@PathVariable Long id){
+    public ResponseEntity<ResponseEntityWrapper<Employee>> getEmployeeById(@PathVariable Long id){
         log.info("根据id查询员工：id={}", id);
         Employee employee = employeeService.getEmployeeById(id);
-        return Result.success(employee);
+        return ResponseEntityWrapper.success(employee);
     }
     /**
      * 编辑员工信息
@@ -137,9 +138,9 @@ public class EmployeeController {
      */
     @PutMapping
     @ApiOperation(value = "编辑员工信息")
-    public Result update(@RequestBody EmployeeDTO employeeDTO) {
+    public ResponseEntity<ResponseEntityWrapper<Object>> update(@RequestBody EmployeeDTO employeeDTO) {
         log.info("编辑员工信息：{}", employeeDTO);
         employeeService.update(employeeDTO);
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
 }

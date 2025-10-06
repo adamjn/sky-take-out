@@ -2,29 +2,25 @@ server:
   port: 8080
 
 spring:
-  profiles:
-    active: dev
-  main:
-    allow-circular-references: true
   datasource:
-    druid:
-      driver-class-name: ${sky.datasource.driver-class-name}
-      url: jdbc:mysql://${sky.datasource.host}:${sky.datasource.port}/${sky.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
-      username: ${sky.datasource.username}
-      password: ${sky.datasource.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/sky_take_out?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  
   redis:
-    host: ${sky.redis.host}
-    port: ${sky.redis.port}
-    password: ${sky.redis.password}
-    database: ${sky.redis.database}
-
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    
+  jackson:
+    default-property-inclusion: non_null
+    
 mybatis:
-  #mapper配置文件
-  mapper-locations: classpath:mapper/*.xml
-  type-aliases-package: com.sky.entity
   configuration:
-    #开启驼峰命名
     map-underscore-to-camel-case: true
+  mapper-locations: classpath:mapper/*.xml
 
 logging:
   level:
@@ -35,17 +31,12 @@ logging:
         controller: info
 
 sky:
-  jwt:
-    # 设置jwt签名加密时使用的秘钥
-    admin-secret-key: itcast
-    # 设置jwt过期时间
-    admin-ttl: 7200000000
-    # 设置前端传递过来的令牌名称
-    admin-token-name: token
-
+  shop:
+    address: 北京市朝阳区xxx街道xxx号
+  baidu:
+    ak: your_baidu_ak_here
   alioss:
-    endpoint: oss-cn-beijing.aliyuncs.com
-    access-key-id: ${sky.alioss.access-key-id}
-    access-key-secret: ${sky.alioss.access-key-secret}
-    bucket-name: ${sky.alioss.bucket-name}
-    # 设置文件上传路径
+    endpoint: your_oss_endpoint
+    access-key-id: your_access_key_id
+    access-key-secret: your_access_key_secret
+    bucket-name: your_bucket_name

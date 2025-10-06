@@ -1,6 +1,6 @@
 package com.sky.controller.admin;
 
-import com.sky.result.Result;
+import com.sky.result.ResponseEntityWrapper;
 import com.sky.service.ReportService;
 import com.sky.vo.OrderReportVO;
 import com.sky.vo.SalesTop10ReportVO;
@@ -11,6 +11,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,11 +39,11 @@ public class ReportController {
      */
     @GetMapping("/turnoverStatistics")
     @ApiOperation("营业额统计")
-    public Result<TurnoverReportVO> turnoverStatistics(
+    public ResponseEntity<ResponseEntityWrapper<TurnoverReportVO>> turnoverStatistics(
             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
         log.info("营业额数据统计：{},{}",begin,end);
-        return Result.success(reportService.getTurnoverStatistics(begin,end));
+        return ResponseEntityWrapper.success(reportService.getTurnoverStatistics(begin,end));
     }
 
     /**
@@ -53,11 +54,11 @@ public class ReportController {
      */
     @GetMapping("/userStatistics")
     @ApiOperation("用户统计")
-    public Result<UserReportVO> userStatistics(
+    public ResponseEntity<ResponseEntityWrapper<UserReportVO>> userStatistics(
             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
         log.info("用户数据统计：{},{}",begin,end);
-        return Result.success(reportService.getUserStatistics(begin,end));
+        return ResponseEntityWrapper.success(reportService.getUserStatistics(begin,end));
     }
 
     /**
@@ -68,11 +69,11 @@ public class ReportController {
      */
     @GetMapping("/ordersStatistics")
     @ApiOperation("订单统计")
-    public Result<OrderReportVO> ordersStatistics(
+    public ResponseEntity<ResponseEntityWrapper<OrderReportVO>> ordersStatistics(
             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
         log.info("订单数据统计：{},{}",begin,end);
-        return Result.success(reportService.getOrderStatistics(begin,end));
+        return ResponseEntityWrapper.success(reportService.getOrderStatistics(begin,end));
     }
 
     /**
@@ -83,11 +84,11 @@ public class ReportController {
      */
     @GetMapping("/top10")
     @ApiOperation("销量排名top10")
-    public Result<SalesTop10ReportVO> top10(
+    public ResponseEntity<ResponseEntityWrapper<SalesTop10ReportVO>> top10(
             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate begin,
             @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end){
         log.info("销量排名top10：{},{}",begin,end);
-        return Result.success(reportService.getSalesTop10(begin,end));
+        return ResponseEntityWrapper.success(reportService.getSalesTop10(begin,end));
     }
 
     /**

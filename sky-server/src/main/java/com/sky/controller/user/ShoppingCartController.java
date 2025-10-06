@@ -3,12 +3,13 @@ package com.sky.controller.user;
 
 import com.sky.dto.ShoppingCartDTO;
 import com.sky.entity.ShoppingCart;
-import com.sky.result.Result;
+import com.sky.result.ResponseEntityWrapper;
 import com.sky.service.ShoppingCartService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,10 +31,10 @@ public class ShoppingCartController {
      */
     @PostMapping("/add")
     @ApiOperation("添加购物车")
-    public Result add(@RequestBody ShoppingCartDTO shoppingCartDTO) {
+    public ResponseEntity<ResponseEntityWrapper<Object>> add(@RequestBody ShoppingCartDTO shoppingCartDTO) {
         log.info("添加购物车，商品信息为：{}", shoppingCartDTO);
         shoppingCartService.addShoppingCart(shoppingCartDTO);
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
 
     /**
@@ -43,9 +44,9 @@ public class ShoppingCartController {
      */
     @GetMapping("/list")
     @ApiOperation("查看购物车")
-    public Result<List<ShoppingCart>> list() {
+    public ResponseEntity<ResponseEntityWrapper<List<ShoppingCart>>> list() {
         List<ShoppingCart> list = shoppingCartService.showShoppingCart();
-        return Result.success(list);
+        return ResponseEntityWrapper.success(list);
     }
 
     /**
@@ -55,9 +56,9 @@ public class ShoppingCartController {
      */
     @DeleteMapping("/clean")
     @ApiOperation("清空购物车")
-    public Result clean() {
+    public ResponseEntity<ResponseEntityWrapper<Object>> clean() {
         shoppingCartService.cleanShoppingCart();
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
 
     /**
@@ -68,9 +69,9 @@ public class ShoppingCartController {
      */
     @PostMapping("/sub")
     @ApiOperation("删除购物车中一个商品")
-    public Result sub(@RequestBody ShoppingCartDTO shoppingCartDTO) {
+    public ResponseEntity<ResponseEntityWrapper<Object>> sub(@RequestBody ShoppingCartDTO shoppingCartDTO) {
         log.info("删除购物车中一个商品，商品：{}", shoppingCartDTO);
         shoppingCartService.subShoppingCart(shoppingCartDTO);
-        return Result.success();
+        return ResponseEntityWrapper.success();
     }
 }
